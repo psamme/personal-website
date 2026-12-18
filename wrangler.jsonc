@@ -1,0 +1,9 @@
+{
+  "name": "personalsite",
+  "compatibility_date": "2026-05-15",
+  "assets": { "directory": "./dist" },
+  "routes": [
+    { "pattern": "samcevans.com", "custom_domain": true },
+    { "pattern": "www.samcevans.com", "custom_domain": true }
+  ]
+}
