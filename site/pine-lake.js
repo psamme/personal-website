@@ -154,7 +154,11 @@ function forest(dark,small,w,h,makeCanvas) {
  function strip(g,x,y,n,m,color=paper,opacity=1){
    g.globalAlpha=opacity;g.fillStyle=color;g.fillRect(x*dx,y*dy,n*dx,m*dy);g.globalAlpha=1
  }
- function drawMonster(g,t){
+ // Begin underwater. The first visible glyphs in the swim appear around 9.2 seconds.
+ const surfaceAt = 9.2;
+ const quietSeconds = 3;
+ function drawMonster(g,elapsed,still){
+   const t = still ? 0 : (elapsed + surfaceAt - quietSeconds) % 12;
    const s=small?.84:1;
    const a=t*tau/12, cx=W*(.50+.137*sin(a-.56)), y=24.1+sin(a*4)*.28;
    const items=[];
@@ -214,11 +218,14 @@ function forest(dark,small,w,h,makeCanvas) {
      for(let j=0;j<5;j++)stamp(g,'~~',mid,px(j*6-17),24.65+.3*cos(a*4+j),.92,.86);
    }
    if(sub>1){
+     // Leave a quiet gap between the dive and the bubbles preceding the next rise.
+     const bubbles = smooth((t-8.6)/.6) + (1-smooth((t-5.2)/.6));
+     if(bubbles<=0)return;
      for(let j=0;j<5;j++){
        const f=(t/2+j*.2)%1;
        const bx=px(-4+j*2+sin(6*f+j));
-       glyph(g,j%2?'O':'o',ink[3],bx,24.8-3*f,1.35,clamp(sub/4)*(1-f*f));
-       stamp(g,'~~',ink[2],bx-1,25,1.2,.7);
+       glyph(g,j%2?'O':'o',ink[3],bx,24.8-3*f,1.35,bubbles*clamp(sub/4)*(1-f*f));
+       stamp(g,'~~',ink[2],bx-1,25,1.2,.7*bubbles);
      }
    }
  }
@@ -267,14 +274,14 @@ function forest(dark,small,w,h,makeCanvas) {
      glyph(g,'*',ink[7],x,y,.9,f);
    }
  }
- return function paint(g,t){
+ return function paint(g,t,still=false){
    const frame=round(7.5+7.5*sin(t*tau/12));
    if(last!==frame){water(frame);layer('water',lake);last=frame}
    g.fillStyle=paper;g.fillRect(0,0,w,h);
    if(dark)aurora(g,t);
    g.drawImage(sky,0,0);g.drawImage(land,0,0);g.drawImage(lake,0,0);
    if(dark) lightsWater(g,t);
-   else drawMonster(g,t);
+   else drawMonster(g,t,still);
    g.drawImage(shore,0,0);
    if(dark) fireflies(g,t);
  }
@@ -304,7 +311,7 @@ function prepare() {
   toggle.setAttribute('aria-label', night ? 'Switch to light mode' : 'Switch to dark mode');
   canvas.setAttribute('aria-label', night ? nightLabel : dayLabel);
   paint = forest(night, compact.matches, width, height, () => document.createElement('canvas'));
-  paint(ctx, time);
+  paint(ctx, time, reduced.matches);
 }
 
 function tick(now) {
@@ -322,7 +329,7 @@ function updateMotion() {
   previous = null;
   if (reduced.matches) {
     time = 0;
-    if (paint) paint(ctx, time);
+    if (paint) paint(ctx, time, true);
   } else if (paint && visible && !document.hidden) {
     request = requestAnimationFrame(tick);
   }
