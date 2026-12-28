@@ -6,10 +6,10 @@ const songs = [
     "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ff640681b3fd499df61d7273"
   },
   {
-    "title": "Wild Heart",
-    "artist": "Saint Raymond",
-    "id": "6z2WRszNAq4YHlw3WuwjZR",
-    "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02551e4e49d28810d439aff378"
+    "title": "Heard 'Em Say",
+    "artist": "Kanye West feat. Adam Levine",
+    "id": "6yIjtVtnOBeC8SwdVHzAuF",
+    "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02428d2255141c2119409a31b2"
   },
   {
     "title": "Bankrobber",
@@ -36,10 +36,10 @@ const songs = [
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02fc2101e6889d6ce9025f85f2"
   },
   {
-    "title": "They Reminisce Over You (T.R.O.Y.)",
-    "artist": "Pete Rock & C.L. Smooth",
-    "id": "2Mb3zpobD0CvJGWv6NpsPy",
-    "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021f1da7722c2c3673759a6a4d"
+    "title": "Don't Look Back In Anger",
+    "artist": "Oasis",
+    "id": "3QO6QzexHTCX3D28zuxUAH",
+    "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0243563ea094f0ea99f5d84583"
   },
   {
     "title": "Even the Losers",
