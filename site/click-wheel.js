@@ -39,7 +39,7 @@ const songs = [
     "title": "Don't Look Back In Anger",
     "artist": "Oasis",
     "id": "3QO6QzexHTCX3D28zuxUAH",
-    "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0243563ea094f0ea99f5d84583"
+    "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022f2eeee9b405f4d00428d84c"
   },
   {
     "title": "Even the Losers",
